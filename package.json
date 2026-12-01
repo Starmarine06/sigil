@@ -1,6 +1,6 @@
 {
   "name": "@sigilware/sigil",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Deterministic, explainable, zero-dependency chat-to-context extractor for Claude, ChatGPT and Gemini exports and share links. No API keys, no AI; network only when you pass a URL.",
   "type": "module",
   "main": "src/index.js",
