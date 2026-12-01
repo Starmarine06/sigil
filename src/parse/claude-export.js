@@ -1,4 +1,4 @@
-import { contentText, normalizeRole } from "./detect.js";
+import { contentText, normalizeRole } from "./normalize.js";
 import { toChat } from "./normalize.js";
 
 /**

@@ -4,7 +4,8 @@ import { tryClaudeShare } from "./claude-share.js";
 import { tryGeminiTakeout } from "./gemini-takeout.js";
 import { tryGeminiConsole } from "./gemini-console.js";
 import { tryTranscript } from "./transcript.js";
-import { toChat } from "./normalize.js";
+import { tryJsonLines } from "./jsonl.js";
+import { toChat, normalizeRole, contentText } from "./normalize.js";
 
 /**
  * Auto-detects the input format and returns a normalized InternalChat.
@@ -25,6 +26,8 @@ export function parseInput(input, opts = {}) {
         data = JSON.parse(trimmed);
       } catch {
         if (trimmed[0] === "{") {
+          const jsonl = tryJsonLines(trimmed);
+          if (jsonl) return jsonl;
           return {
             error: "Input looks like JSON but could not be parsed. Check the file for truncated/corrupt content.",
           };
@@ -81,28 +84,4 @@ function parseTranscriptFallback(text) {
     source: "text",
     messages: [{ role: "user", text }],
   });
-}
-
-export function normalizeRole(role) {
-  const r = String(role || "").toLowerCase();
-  if (["assistant", "model", "ai", "gemini", "claude", "bot", "output"].includes(r)) return "assistant";
-  if (["user", "human", "me", "prompt", "input", "you"].includes(r)) return "user";
-  return r === "assistant" ? "assistant" : "user";
-}
-
-export function contentText(content) {
-  if (typeof content === "string") return content;
-  if (Array.isArray(content)) {
-    return content
-      .map((block) => {
-        if (!block || typeof block !== "object") return "";
-        if (block.type === "text" && typeof block.text === "string") return block.text;
-        if (block.type === "tool_result" && block.content) return contentText(block.content);
-        if (block.type === "tool_use") return `[tool_use: ${block.name || ""}]`;
-        return "";
-      })
-      .filter(Boolean)
-      .join("\n\n");
-  }
-  return "";
 }

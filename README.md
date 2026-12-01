@@ -1,7 +1,7 @@
 # sigil
 
 Deterministic, explainable chat-to-context extractor for [Claude](https://claude.ai) and
-[Gemini](https://gemini.google.com) exports and share links, plus ChatGPT data exports. Turns a long conversation into a
+[Gemini](https://gemini.google.com) exports and share links, plus ChatGPT data exports and JSON Lines chat logs. Turns a long conversation into a
 compact, evidence-annotated context doc you can hand to any LLM (or yourself) to continue the work.
 
 A sigil is a compact symbol that carries meaning — this tool distills a whole thread into the
@@ -29,6 +29,7 @@ sigil my-project           # interactive session for a named project
 sigil < FILE > out.md      # read chat text from stdin
 sigil chat.json            # analyze a Claude / ChatGPT / Gemini export file
 sigil conversations.json   # ChatGPT data export: picks the most recent conversation
+sigil chat.jsonl           # one { role, content } object per line
 sigil https://claude.ai/share/...     # fetch a share link
 sigil https://chatgpt.com/share/...   # fetch a ChatGPT share link
 sigil --serve              # local web UI at http://localhost:8177

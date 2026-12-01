@@ -25,3 +25,27 @@ function deriveTitle(messages) {
   const text = (first ? first.text : "").replace(/\s+/g, " ").trim();
   return text ? text.slice(0, 70) : "";
 }
+
+export function normalizeRole(role) {
+  const r = String(role || "").toLowerCase();
+  if (["assistant", "model", "ai", "gemini", "claude", "bot", "output"].includes(r)) return "assistant";
+  if (["user", "human", "me", "prompt", "input", "you"].includes(r)) return "user";
+  return r === "assistant" ? "assistant" : "user";
+}
+
+export function contentText(content) {
+  if (typeof content === "string") return content;
+  if (Array.isArray(content)) {
+    return content
+      .map((block) => {
+        if (!block || typeof block !== "object") return "";
+        if (block.type === "text" && typeof block.text === "string") return block.text;
+        if (block.type === "tool_result" && block.content) return contentText(block.content);
+        if (block.type === "tool_use") return `[tool_use: ${block.name || ""}]`;
+        return "";
+      })
+      .filter(Boolean)
+      .join("\n\n");
+  }
+  return "";
+}
